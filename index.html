@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wh-questions Test</title>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--fg:#1b2733;--muted:#5b6b7a;--accent:#2a5885;--ok:#1b8a4b;--okbg:#e6f6ec;--bad:#c0392b;--badbg:#fdecea;--line:#d6dee8}
+@media (prefers-color-scheme:dark){:root{--bg:#121820;--card:#1b242f;--fg:#e8eef4;--muted:#9fb0c0;--accent:#7fb2e5;--ok:#58d38a;--okbg:#163524;--bad:#ff7b6b;--badbg:#3a1d1b;--line:#33414f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,Segoe UI,Arial,sans-serif;padding:16px}
+.wrap{max-width:760px;margin:0 auto}
+h1{margin:8px 0 4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:16px 0}
+h2{margin:0 0 4px;color:var(--accent);font-size:1.15rem}
+.sub{color:var(--muted);margin:0 0 12px;font-size:.9rem}
+.q{padding:10px 0;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0}
+.opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.opt{border:1px solid var(--line);background:transparent;color:var(--fg);border-radius:8px;padding:6px 14px;cursor:pointer;font:inherit}
+.opt.sel{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+input[type=text]{width:100%;margin-top:6px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);font:inherit}
+.row2{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row2 input{width:130px;margin:0}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.chip{border:1px solid var(--accent);color:var(--accent);background:transparent;border-radius:16px;padding:4px 12px;cursor:pointer;font:inherit}
+.chip.used{opacity:.3;pointer-events:none}
+.built{min-height:38px;border:1px dashed var(--line);border-radius:8px;padding:6px 10px;margin-top:6px;cursor:pointer}
+.good{background:var(--okbg)!important;border-color:var(--ok)!important}
+.wrong{background:var(--badbg)!important;border-color:var(--bad)!important}
+.fb{font-size:.9rem;margin-top:4px;color:var(--bad)}
+.fb.g{color:var(--ok)}
+button.main{background:var(--accent);color:var(--bg);border:0;border-radius:8px;padding:10px 20px;font:inherit;font-weight:600;cursor:pointer;margin-right:8px}
+button.sec{background:transparent;color:var(--accent);border:1px solid var(--accent);border-radius:8px;padding:10px 20px;font:inherit;cursor:pointer}
+#result{font-size:1.3rem;font-weight:700;margin-top:12px}
+.rule{background:var(--card);border-left:4px solid var(--accent);padding:10px 14px;border-radius:8px;font-size:.95rem}
+.rule p{margin:4px 0}
+.sticky{position:sticky;bottom:0;background:var(--bg);padding:10px 0;border-top:1px solid var(--line)}
+u{text-decoration-thickness:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Wh-questions: auxiliary verbs</h1>
+<div class="rule">
+<p><b>Remember!</b> Auxiliary verb: <b>do, does, is, are</b>.</p>
+<p>1. Action verb (work, live, go…)? Use <b>do / does</b> + base verb: <i>Where does he work?</i></p>
+<p>2. No action verb (tired, in the office…)? Use <b>is / are</b> only: <i>Why is he late?</i></p>
+<p>3. One auxiliary only, before the subject.</p>
+</div>
+<div id="test"></div>
+<div class="sticky">
+<button class="main" id="check">Проверить</button>
+<button class="sec" id="reset">Начать заново</button>
+<div id="result"></div>
+</div>
+</div>
+<script>
+const P1=[["Where ___ you live?","do"],["What time ___ the race start?","does"],["Why ___ he tired?","is"],["How ___ they go to work?","do"],["Who ___ you talk to every day?","do"],["Where ___ your friends from?","are"],["What ___ she do at the weekend?","does"],["How far ___ the office from your home?","is"],["How often ___ you cycle?","do"],["Why ___ the buildings so tall?","are"]];
+const P2=[["does / where / Lena / work","Where does Lena work?"],["you / what / do / eat / for breakfast","What do you eat for breakfast?"],["he / why / is / late","Why is he late?"],["how / go / do / you / to the office","How do you go to the office?"],["the race / start / what time / does","What time does the race start?"],["are / your parents / where / from","Where are your parents from?"]];
+const P3=[["Where does he works?","Where does he work?"],["What time is the meeting starts?","What time does the meeting start?"],["Why you are tired?","Why are you tired?"],["How do you go to work?","OK"],["What does Tom has for lunch?","What does Tom have for lunch?"],["Where do your sister live?","Where does your sister live?"],["How often are you cycle?","How often do you cycle?"],["Who is you talk to?","Who do you talk to?"]];
+const P4=[["Max works <u>in a garage</u>.","Where does Max work?"],["Lena goes to work <u>by tram</u>.","How does Lena go to work?"],["They are <u>in the office</u>.","Where are they?"],["They get up <u>at 6.30</u>.","What time do they get up?"],["He is tired <u>because he works a lot</u>.","Why is he tired?"],["She cycles <u>every day</u>.","How often does she cycle?"],["The office is <u>10 kilometres</u> from his home.","How far is the office from his home?"],["He eats <u>eggs</u> for breakfast.","What does he eat for breakfast?"]];
+const P5=[["___ ___ you do?","I'm a software developer.","what","do"],["___ ___ you work?","In a small company.","where","do"],["___ ___ you go to work?","By bike.","how","do"],["___ ___ it?","It's 10 kilometres.","how far","is"],["___ ___ you like cycling?","Because it's fun.","why","do"],["___ ___ your favourite F1 team?","Ferrari.","what","is"]];
+
+const norm=s=>s.toLowerCase().replace(/[’‘]/g,"'").replace(/[?.!]+$/,"").replace(/\s+/g," ").trim();
+const $=(h,p)=>{const e=document.createElement("div");e.className="card";e.innerHTML=h;return e};
+const T=document.getElementById("test");
+let items=[]; // {el, check()->bool, show()->string}
+
+function part(title,sub){const c=$(`<h2>${title}</h2><p class="sub">${sub}</p>`);T.appendChild(c);return c}
+function qdiv(c,html){const d=document.createElement("div");d.className="q";d.innerHTML=html;c.appendChild(d);return d}
+function mark(d,ok,ans){
+  d.classList.remove("good","wrong");
+  d.querySelectorAll(".fb").forEach(x=>x.remove());
+  d.classList.add(ok?"good":"wrong");
+  const f=document.createElement("div");f.className="fb"+(ok?" g":"");
+  f.textContent=ok?"✓ Верно":"✗ Правильный ответ: "+ans;d.appendChild(f);
+}
+
+function build(){
+  T.innerHTML="";items=[];
+  // Part 1
+  let c=part("Part 1. Choose the correct auxiliary (10)","Выбери вспомогательный глагол.");
+  P1.forEach(([q,a],i)=>{
+    const d=qdiv(c,`<b>${i+1}.</b> ${q}<div class="opts"></div>`);
+    let sel=null;
+    ["do","does","is","are"].forEach(o=>{
+      const b=document.createElement("button");b.className="opt";b.textContent=o;
+      b.onclick=()=>{sel=o;d.querySelectorAll(".opt").forEach(x=>x.classList.toggle("sel",x===b))};
+      d.querySelector(".opts").appendChild(b)});
+    items.push({d,pts:1,get:()=>sel===a,ans:a});
+  });
+  // Part 2
+  c=part("Part 2. Put the words in the correct order (6)","Нажимай на слова по порядку. Нажми на собранную фразу, чтобы сбросить.");
+  P2.forEach(([w,a],i)=>{
+    const words=w.split(" / ");
+    const shuffled=words.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+    const d=qdiv(c,`<b>${i+1}.</b><div class="built"></div><div class="chips"></div>`);
+    const built=d.querySelector(".built"),chips=d.querySelector(".chips");
+    let seq=[];
+    const render=()=>{built.textContent=seq.map(s=>s.t).join(" ")};
+    shuffled.forEach(t=>{const b=document.createElement("button");b.className="chip";b.textContent=t;
+      b.onclick=()=>{seq.push({t,b});b.classList.add("used");render()};chips.appendChild(b)});
+    built.onclick=()=>{seq.forEach(s=>s.b.classList.remove("used"));seq=[];render()};
+    items.push({d,pts:1,get:()=>norm(seq.map(s=>s.t).join(" ")+" ?").replace(/ \?$/,"")===norm(a),ans:a});
+  });
+  // Part 3
+  c=part("Part 3. Find and correct the mistake (8)","Исправь вопрос. Если ошибки нет — напиши OK.");
+  P3.forEach(([q,a],i)=>{
+    const d=qdiv(c,`<b>${i+1}.</b> ${q}<input type="text" autocomplete="off">`);
+    const inp=d.querySelector("input");
+    items.push({d,pts:1,get:()=>norm(inp.value)===norm(a),ans:a});
+  });
+  // Part 4
+  c=part("Part 4. Write the question for the underlined part (8)","Напиши вопрос к подчёркнутой части.");
+  P4.forEach(([q,a],i)=>{
+    const d=qdiv(c,`<b>${i+1}.</b> ${q}<input type="text" autocomplete="off">`);
+    const inp=d.querySelector("input");
+    items.push({d,pts:1,get:()=>norm(inp.value)===norm(a),ans:a});
+  });
+  // Part 5
+  c=part("Part 5. Complete the interview (6)","Вставь вопросительное слово и вспомогательный глагол.");
+  P5.forEach(([q,r,w,x],i)=>{
+    const rest=q.replace("___ ___ ","");
+    const d=qdiv(c,`<b>${i+1}.</b> <span class="row2"><input type="text" placeholder="question word"><input type="text" placeholder="auxiliary" style="width:100px"> ${rest} – <i>${r}</i></span>`);
+    const ins=d.querySelectorAll("input");
+    items.push({d,pts:1,get:()=>norm(ins[0].value)===w&&norm(ins[1].value)===x,ans:`${w[0].toUpperCase()+w.slice(1)} ${x} ${rest}`});
+  });
+  document.getElementById("result").textContent="";
+}
+
+document.getElementById("check").onclick=()=>{
+  let s=0,t=0;
+  items.forEach(it=>{const ok=it.get();t+=it.pts;if(ok)s+=it.pts;mark(it.d,ok,it.ans)});
+  const pct=Math.round(s/t*100);
+  const r=document.getElementById("result");
+  r.textContent=`Результат: ${s} / ${t} (${pct}%)`;
+  r.style.color=pct>=80?"var(--ok)":pct>=50?"var(--accent)":"var(--bad)";
+};
+document.getElementById("reset").onclick=()=>{build();window.scrollTo({top:0,behavior:"smooth"})};
+build();
+</script>
+</body>
+</html>
